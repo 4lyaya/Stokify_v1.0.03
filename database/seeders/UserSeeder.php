@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class UserSeeder extends Seeder
+{
+    public function run()
+    {
+        User::create([
+            'name' => 'Admin Gudang',
+            'email' => 'admin@stokify.com',
+            'password' => Hash::make('password'),
+            'role' => 'admin_gudang',
+        ]);
+
+        User::create([
+            'name' => 'Operator',
+            'email' => 'operator@stokify.com',
+            'password' => Hash::make('password'),
+            'role' => 'operator',
+        ]);
+    }
+}
